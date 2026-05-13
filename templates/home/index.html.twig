@@ -4,28 +4,189 @@
 {% endblock %}
 
 {% block body %}
-	<div class="dashboard-wrapper">
-		<div class="dashboard-card">
-			<h1>🎉 Congratulations! 🎉</h1>
-			<h2>Platform Technology Student</h2>
+	<style>
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+			background:
+				radial-gradient(circle at top, rgba(59, 130, 246, 0.28), transparent 35%),
+				linear-gradient(160deg, #020617 0%, #0f172a 45%, #111827 100%);
+			color: #e2e8f0;
+		}
+
+		.dashboard-shell {
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			padding: 40px 20px;
+		}
+
+		.dashboard-card {
+			width: min(760px, 100%);
+			padding: 40px;
+			border-radius: 28px;
+			background: rgba(15, 23, 42, 0.84);
+			border: 1px solid rgba(148, 163, 184, 0.2);
+			box-shadow: 0 24px 80px rgba(15, 23, 42, 0.45);
+			backdrop-filter: blur(14px);
+		}
+
+		.eyebrow {
+			margin: 0 0 12px;
+			font-size: 0.88rem;
+			font-weight: 700;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: #93c5fd;
+		}
+
+		.dashboard-card h1 {
+			margin: 0;
+			font-size: clamp(2.25rem, 5vw, 4rem);
+			line-height: 1.05;
+			color: #f8fafc;
+		}
+
+		.lead {
+			max-width: 58ch;
+			margin: 18px 0 0;
+			font-size: 1.05rem;
+			line-height: 1.7;
+			color: #cbd5e1;
+		}
+
+		.status-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			margin-top: 28px;
+			padding: 12px 18px;
+			border-radius: 999px;
+			font-weight: 700;
+		}
+
+		.status-pill.ok {
+			background: rgba(16, 185, 129, 0.16);
+			color: #6ee7b7;
+		}
+
+		.status-pill.bad {
+			background: rgba(239, 68, 68, 0.16);
+			color: #fca5a5;
+		}
+
+		.action-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 14px;
+			margin-top: 30px;
+		}
+
+		.action-link {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 180px;
+			padding: 14px 22px;
+			border-radius: 14px;
+			text-decoration: none;
+			font-weight: 700;
+			transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+		}
+
+		.action-link.primary {
+			background: linear-gradient(135deg, #2563eb, #0ea5e9);
+			color: #fff;
+			box-shadow: 0 18px 30px rgba(37, 99, 235, 0.28);
+		}
+
+		.action-link.secondary {
+			background: rgba(30, 41, 59, 0.9);
+			color: #e2e8f0;
+			border: 1px solid rgba(148, 163, 184, 0.2);
+		}
+
+		.action-link:hover {
+			transform: translateY(-2px);
+		}
+
+		.info-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 16px;
+			margin-top: 32px;
+		}
+
+		.info-card {
+			padding: 18px;
+			border-radius: 18px;
+			background: rgba(15, 23, 42, 0.76);
+			border: 1px solid rgba(148, 163, 184, 0.16);
+		}
+
+		.info-card strong {
+			display: block;
+			margin-bottom: 8px;
+			color: #f8fafc;
+		}
+
+		.info-card span {
+			color: #cbd5e1;
+			line-height: 1.5;
+		}
+
+		@media (max-width: 720px) {
+			.dashboard-card {
+				padding: 28px;
+			}
+
+			.info-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.action-link {
+				width: 100%;
+			}
+		}
+	</style>
+
+	<div class="dashboard-shell">
+		<section class="dashboard-card">
+			<p class="eyebrow">Docker Compose Lab</p>
+			<h1>Symfony running in Docker.</h1>
 
 			<p class="lead">
-				You have successfully run this Symfony application inside Docker and other containers!
+				The app container, MariaDB database, and phpMyAdmin are connected and ready for a product demo.
 			</p>
 
-			<div class="badge badge-header">
-				✅ Docker Compose & Multi-Container Environment Running
-			</div>
-			<div class="badge">
-				{% if db_working %}✅{% else %}❌
+			<div class="status-pill {% if db_working %}ok{% else %}bad{% endif %}">
+				{% if db_working %}
+					Database connection is working
+				{% else %}
+					Database connection is not available
 				{% endif %}
-				Database connection is working</li>
-		</div>
+			</div>
 
+			<div class="action-row">
+				<a class="action-link primary" href="{{ path('app_product_index') }}">Open Products</a>
+				<a class="action-link secondary" href="http://localhost:8081" target="_blank" rel="noopener">Open phpMyAdmin</a>
+			</div>
 
-		<p class="footer-text">
-			Welcome to your platform technology dashboard.<br>
-			Enjoy exploring Docker Compose and containerized development!
-		</p>
+			<div class="info-grid">
+				<div class="info-card">
+					<strong>App</strong>
+					<span>Accessible on localhost:8080</span>
+				</div>
+				<div class="info-card">
+					<strong>Database</strong>
+					<span>MariaDB shared by the app container</span>
+				</div>
+				<div class="info-card">
+					<strong>Admin</strong>
+					<span>phpMyAdmin at localhost:8081</span>
+				</div>
+			</div>
+		</section>
 	</div>
-</div>{% endblock %}
+{% endblock %}
